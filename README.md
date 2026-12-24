@@ -1,6 +1,6 @@
 # opencc-kt
 
-`opencc-kt` 是 [opencc-rust](https://github.com/doggy8088/opencc-rust) 的純 Kotlin/JVM 移植，可用於 JVM 與 Android。核心行為保留原實作的內建字典、locale preset、Trie 最長匹配與多階段轉換流程。字典與文字轉換結果和 opencc-rust 0.1.8 相同，由自動測試比對。
+`opencc-kt` 是 [opencc-rust](https://github.com/doggy8088/opencc-rust) 的純 Kotlin/JVM 移植，可用於 JVM 與 Android。核心行為保留原實作的內建字典、locale preset、Trie 最長匹配與多階段轉換流程。字典與文字轉換結果和 opencc-rust 0.1.9 相同，由自動測試比對。
 
 ## 範例
 
@@ -42,7 +42,7 @@ repositories {
 }
 
 dependencies {
-    implementation("io.github.doggy8088:opencc-kt:0.1.8")
+    implementation("io.github.doggy8088:opencc-kt:0.1.9")
 }
 ```
 
