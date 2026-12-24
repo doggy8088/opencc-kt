@@ -1,0 +1,10 @@
+# Enforce LF line endings for all text files
+* text=auto eol=lf
+
+# cmd.exe 需要 CRLF
+*.bat text eol=crlf
+*.jar binary
+
+# Mark generated files
+src/main/resources/io/github/doggy8088/opencc/dict/** linguist-generated=true
+src/test/resources/** linguist-generated=true

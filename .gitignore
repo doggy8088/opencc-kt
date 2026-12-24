@@ -1,0 +1,8 @@
+.DS_Store
+.gradle/
+.idea/
+.kotlin/
+__pycache__/
+/build/
+/local.properties
+/tools/rust-parity/target/

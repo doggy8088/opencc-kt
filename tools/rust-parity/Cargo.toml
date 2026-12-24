@@ -1,0 +1,12 @@
+[package]
+name = "rust-parity"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+opencc-rs-tw2 = { path = "../../../opencc-rust" }
+sha2 = "0.10"
+# 程式沒有直接使用 xmltree。這裡只為了打開 attribute-order：Cargo 會把 feature 合併到
+# opencc-rust 用的同一份 xmltree，Rust 輸出的屬性順序才會固定。
+xmltree = { version = "0.11", features = ["attribute-order"] }

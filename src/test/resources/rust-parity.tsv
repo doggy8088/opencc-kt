@@ -1,0 +1,129 @@
+# opencc-rust 0.1.7；由 tools/sync_from_rust.py 產生，請勿手動修改
+whitespace	0009 000A 000B 000C 000D 0020 0085 00A0 1680 2000 2001 2002 2003 2004 2005 2006 2007 2008 2009 200A 2028 2029 202F 205F 3000
+dict	a b␉c	a b	c
+dict	a␉b␉c	a	b␉c
+dict	a␉ b	a	 b
+dict	a b c	a	b c
+dict	a  b	a	 b
+dict	 ␉　a b ␍␤a2 b2	a a2	b b2
+dict	a b	a	b
+dict	||␤␤a|a b|␤c d	a c	b d
+dict	a b␍c d	a c	b␍c d c
+dict	a b|a c	a	c
+locale-error		cn	Please provide the `from` option
+locale-error	cn	 	Please provide the `to` option
+locale-error		missing	Please provide the `from` option
+locale-error	missing		Unknown locale `missing` for `from` option
+locale-error	cn	missing	Unknown locale `missing` for `to` option
+locale-error	cn	 tw	Unknown locale ` tw` for `to` option
+locale-error	T	tw	Unknown locale `T` for `from` option
+locale-error	none	tw	Unknown locale `none` for `from` option
+preset	full	cn hk jp tw tw2 twp	cn hk jp tw tw2 twp
+preset	cn2t	cn	hk jp tw tw2 twp
+preset	t2cn	hk jp tw tw2 twp	cn
+route	cn	cn	f053a5a7ff1a668f999dcc3b58b558fb78482eddbe36192c01439b6d53603e22
+route	cn	hk	946ec950261824e9927eb3e055638698295aae5470ec37a0e6cf34e04cf417d1
+route	cn	jp	7b35b5efb9c6e527662e0cd171a8c83729b11a1812f75638c2186b27a5a67cc2
+route	cn	t	5b7b0257b74c069962d10ae324dbed17811362fd7ce0a9cd1be21e1f67441f7e
+route	cn	tw	f472efbb7096925755f6cf99019b7230ffd9a77d2deac320792b5d35bbfa07b9
+route	cn	tw2	0770e2d7ab42fdf0077c905ac95ac19aebeb394feb1f760aa3c7f8df7b60238d
+route	cn	twp	13dd034ee9d4155b7aa837233d1bbe75fc3b109957aaa0747c3bc1246495b83f
+route	hk	cn	c82d277055b4d29f620a576375548ce196747fda07fe4c25066e2b8d2ac5b431
+route	hk	hk	c6b8a6a57ad40d31a07833f9ee28105a24430d5eb1a0a139d9f028bbda4cd8db
+route	hk	jp	314d5751985cfcc49c2ac2640b18ec3ecf237c9a461cd4bfd2fc9b0631b368a7
+route	hk	t	d8ff3422f2e5220d0cb66e3cb8751f97445588f2f9ae768cfb385525da9674d2
+route	hk	tw	a519c786e301d190e00fe28526c196ceb8796e37977300ed7004fa3632582c96
+route	hk	tw2	fb3c652cc1cc04cdc78a46eff757364eb3683bb686916a23b3eaa8d17132cfc2
+route	hk	twp	3e070c52add32dafd63d14cfe4b27cbdc18d8e32451d5ed3e056ae4fbc906f64
+route	jp	cn	d9c554c3aefb886edad649fe8616eb4e8635e65e741c667884678d213f7423f5
+route	jp	hk	f0ec25a65f3105368291fb210de287e47b94d34abbd714002f45dd14b117319a
+route	jp	jp	3404fc910db2f9da5dd6016971b32ce5e920725b76c3f09e8d569ee15d561f25
+route	jp	t	3098992cef682997dc723daa0adc0d2aec3eefbd3de0d9e95333bd145e003546
+route	jp	tw	6dcb82ca3cf63e20b534a503a6350c2f7cbade3d3b0ffcbc7e2f09124cc01028
+route	jp	tw2	3022269d76b5026ab7ff6269d53f560948a0abb80f7bcf6400f69a8eb978139c
+route	jp	twp	cdadf6dd1ac145ae3930a031d29a6783458d8d000b9ef4a5ed5f3d5155c84e19
+route	t	cn	603c4674c4682bcb14625ba36b88aa7661a30f57af3b7cb2c83f5c817801cf15
+route	t	hk	49c34b177234e6bd98830dd222538ff934de643745051466b37dff3081aa3ab0
+route	t	jp	88646e73aa2b5e7236c72c0d40f4a43285ac77e31bb8f7b414bd74edec534a98
+route	t	t	0aea41ddc43fd77cfa62e446899636a510ac0ab189cc402a0ccd7b6f1e746b74
+route	t	tw	69be8a28d85ce33af88a0049554bc86b5aa0745e53408a6440df8c0c4758048d
+route	t	tw2	ec1981bd1b4ea6d8345dfb5882acd951a6c126bd9b66693f37e2000d66a154ce
+route	t	twp	561dd0ac454f55c5e428dcf565142aebed783c0d9536fc61ebcbe77d8d501f56
+route	tw	cn	22f47127666d2b04ea7efe58df52a6849a88ee00267b79f8231e64fb6c431782
+route	tw	hk	5946cf40d9173344e0ab82554232d3f7c6c3510bcad0e573a9e0d607b7efc0fa
+route	tw	jp	414a510cfc8c19b51988b74923b66b731548e38988776c4888c1fe80c680ea36
+route	tw	t	0daf760c132478d1b544165b9f7ebada01dde3f80c71e58985a1f61605e0a42c
+route	tw	tw	69be8a28d85ce33af88a0049554bc86b5aa0745e53408a6440df8c0c4758048d
+route	tw	tw2	ec1981bd1b4ea6d8345dfb5882acd951a6c126bd9b66693f37e2000d66a154ce
+route	tw	twp	9822a972afc3bab8912d92a7e2c783b813b6682abc71fe65feb835762e728615
+route	tw2	cn	ea4b9690d93ffc6136ef374488fc75333e26aa31f45da4376160bdb6e78081e0
+route	tw2	hk	621f89b440ec02292840f2668aa0b47305d3a0fdc421bb9b2459a687ed4e0812
+route	tw2	jp	b3e7e2cb2e382bb991d462f61214ef0ed2981e009ed73ee56da1ac3409c9034c
+route	tw2	t	13c8d44797cf4bfddf69b8ff276e861945d0649b58d1d6d94d56acb307384851
+route	tw2	tw	60ffff705d726d7b7c70c06f94116edb8220661bbbbb582f8228b981e3973e59
+route	tw2	tw2	04410e38c9be469b02768e1a609b44850e2f6f391e7ea4154232f6f014e1399a
+route	tw2	twp	05b5d3c4d2bb912921d377ded359537d9203994dc9c493a6f0be673d341e2145
+route	twp	cn	9d0c52ebbaa96c98ed626e9ead495298d4704120fe0ce816187217d7d9b2c4fb
+route	twp	hk	98de884a65dafeda8ef7fac5698625277316dedbb78a7bbb6fb7da1d041ed92c
+route	twp	jp	8529b64fc063a805b839b04f1c58b419f89748d2fe5d8ec6d9fde13f9aa0e020
+route	twp	t	5de39e5bfed553b44dc32e9aa3bb1ecbcfc68c09e0c6262129c79423bc562041
+route	twp	tw	c56dab0d5a3f71b07f2b101afaa4cf4514227b4d98d7bb8af43049331af6cdb6
+route	twp	tw2	293ca4e47b79aad55ff1b51ad62d3fc3bc82373c2a03a7cd5e599c7cad839cbd
+route	twp	twp	b22f576e4fca0e280a786d417ed83d98b72711da8e85b0518ae2944aa9ee9f4e
+html	<p lang="zh">hello</p>	<?xml version="1.0" encoding="UTF-8"?><p lang="zh-Hant">HELLO</p>
+html	<p>hello</p>	<?xml version="1.0" encoding="UTF-8"?><p>hello</p>
+html	<p lang="ZH">hello</p>	<?xml version="1.0" encoding="UTF-8"?><p lang="ZH">hello</p>
+html	<div lang="zh"><p lang="">hello</p><p lang=" ">hello</p></div>	<?xml version="1.0" encoding="UTF-8"?><div lang="zh-Hant"><p lang="">HELLO</p><p lang=" ">hello</p></div>
+html	<div lang="zh"><p lang="en">hello<b lang="zh">hello</b></p>hello</div>	<?xml version="1.0" encoding="UTF-8"?><div lang="zh-Hant"><p lang="en">hello<b lang="zh-Hant">HELLO</b></p>HELLO</div>
+html	<div lang="en">hello<p lang="zh">hello</p></div>	<?xml version="1.0" encoding="UTF-8"?><div lang="en">hello<p lang="zh-Hant">HELLO</p></div>
+html	<div lang="zh"><script>hello</script><STYLE>hello</STYLE>hello</div>	<?xml version="1.0" encoding="UTF-8"?><div lang="zh-Hant"><script>hello</script><STYLE>hello</STYLE>HELLO</div>
+html	<div lang="en"><script lang="zh">hello<b>hello</b></script></div>	<?xml version="1.0" encoding="UTF-8"?><div lang="en"><script lang="zh-Hant">hello<b>hello</b></script></div>
+html	<div lang="en"><script><b lang="zh">hello</b></script></div>	<?xml version="1.0" encoding="UTF-8"?><div lang="en"><script><b lang="zh-Hant">HELLO</b></script></div>
+html	<div lang="zh"><META name="Description" content="hello" title="hello"/><meta name="keywords" content="hello"/><meta name="author" content="hello"/><meta content="hello"/><meta name="description"/></div>	<?xml version="1.0" encoding="UTF-8"?><div lang="zh-Hant"><META name="Description" content="HELLO" title="hello" /><meta name="keywords" content="HELLO" /><meta name="author" content="hello" /><meta content="hello" /><meta name="description" /></div>
+html	<div lang="zh"><meta name="deſcription" content="hello"/><meta name="Keywords" content="hello"/><meta name="KEYWORDS" content="hello"/></div>	<?xml version="1.0" encoding="UTF-8"?><div lang="zh-Hant"><meta name="deſcription" content="hello" /><meta name="Keywords" content="hello" /><meta name="KEYWORDS" content="HELLO" /></div>
+html	<meta name="description" content="hello"/>	<?xml version="1.0" encoding="UTF-8"?><meta name="description" content="hello" />
+html	<meta lang="zh" name="description" content="hello"/>	<?xml version="1.0" encoding="UTF-8"?><meta lang="zh-Hant" name="description" content="HELLO" />
+html	<div lang="zh"><img alt="hello" title="hello"/><IMG alt="hello">hello</IMG><img/></div>	<?xml version="1.0" encoding="UTF-8"?><div lang="zh-Hant"><img alt="HELLO" title="hello" /><IMG alt="HELLO">HELLO</IMG><img /></div>
+html	<div lang="zh"><input type="BUTTON" value="hello"/><input type="submit" value="hello"/><input value="hello"/><input type="button"/></div>	<?xml version="1.0" encoding="UTF-8"?><div lang="zh-Hant"><input type="BUTTON" value="HELLO" /><input type="submit" value="hello" /><input value="hello" /><input type="button" /></div>
+html	<div lang="zh">hello<p class="a ignore-opencc b">hello<b lang="zh">hello</b></p>hello</div>	<?xml version="1.0" encoding="UTF-8"?><div lang="zh-Hant">HELLO<p class="a ignore-opencc b">hello<b lang="zh">hello</b></p>HELLO</div>
+html	<div lang="zh" class="ignore-opencc"><p>hello</p></div>	<?xml version="1.0" encoding="UTF-8"?><div lang="zh" class="ignore-opencc"><p>hello</p></div>
+html	<div lang="zh"><p class="a　ignore-opencc">hello</p><p class="ignore-openccb">hello</p></div>	<?xml version="1.0" encoding="UTF-8"?><div lang="zh-Hant"><p class="a　ignore-opencc">hello</p><p class="ignore-openccb">hello</p></div>
+html	<div lang="zh"><p class="ignore-opencc2">hello</p><p class="IGNORE-OPENCC">hello</p><p class="">hello</p></div>	<?xml version="1.0" encoding="UTF-8"?><div lang="zh-Hant"><p class="ignore-opencc2">HELLO</p><p class="IGNORE-OPENCC">HELLO</p><p class="">HELLO</p></div>
+html	<p lang="zh">hello<![CDATA[hello <x>]]>hello<!-- hello -->hello<?php hello ?>hello</p>	<?xml version="1.0" encoding="UTF-8"?><p lang="zh-Hant">HELLO<![CDATA[hello <x>]]>HELLO<!-- hello -->HELLO<?php hello ?>HELLO</p>
+html	<p lang="zh">hel<![CDATA[lo]]>|hel<!-- x -->lo|hel<?x y?>lo</p>	<?xml version="1.0" encoding="UTF-8"?><p lang="zh-Hant">hel<![CDATA[lo]]>|hel<!-- x -->lo|hel<?x y?>lo</p>
+html	<p lang="zh" title="a &amp; &lt; &gt; &quot; &#39; b">hel&#108;o &amp; &lt;b&gt; "c" 'd' &#xA0; &#x1F600;</p>	<?xml version="1.0" encoding="UTF-8"?><p lang="zh-Hant" title="a &amp; &lt; &gt; &quot; &apos; b">HELLO &amp; &lt;b&gt; "c" 'd'   😀</p>
+html	<p lang="zh" title="a&#10;b&#13;c > d">a > b</p>	<?xml version="1.0" encoding="UTF-8"?><p lang="zh-Hant" title="a&#xA;b&#xD;c &gt; d">a &gt; b</p>
+html	<!DOCTYPE r [<!ENTITY e "ell">]><r lang="zh" title="h&e;o">h&e;o</r>	<?xml version="1.0" encoding="UTF-8"?><r lang="zh-Hant" title="hello">HELLO</r>
+html	<!DOCTYPE r [<!ENTITY e "hel<b>hello</b>lo">]><r lang="zh">&e;</r>	<?xml version="1.0" encoding="UTF-8"?><r lang="zh-Hant">hel<b>HELLO</b>lo</r>
+html	<!DOCTYPE p [<!ENTITY nbsp "&#160;">]><p lang="zh" title="a&nbsp;b">hello&nbsp;hello</p>	<?xml version="1.0" encoding="UTF-8"?><p lang="zh-Hant" title="a b">HELLO HELLO</p>
+html	<!DOCTYPE p [<!ENTITY e "a😀b"><!ENTITY shop '𠮷野家'>]><p lang="zh" title="&e;">hello&e;&shop;</p>	<?xml version="1.0" encoding="UTF-8"?><p lang="zh-Hant" title="a😀b">HELLOa😀b𠮷野家</p>
+html	<!--><!DOCTYPE x>--><?x <!DOCTYPE x> ?><!DOCTYPE p PUBLIC "x"><p lang="zh">hello</p>	<?xml version="1.0" encoding="UTF-8"?><p lang="zh-Hant">HELLO</p>
+html	<!DOCTYPE p [<!-- ]> <!ENTITY e "x"> it's --><!ENTITY e "hello"><!ENTITY e "x">]><p lang="zh">&e;</p>	<?xml version="1.0" encoding="UTF-8"?><p lang="zh-Hant">HELLO</p>
+html	<!DOCTYPE p [<!ELEMENT p ANY><!ATTLIST p lang NMTOKEN "zh" title CDATA "x"><!NOTATION n PUBLIC "x">]><p lang=" zh ">hello</p>	<?xml version="1.0" encoding="UTF-8"?><p lang=" zh ">hello</p>
+html	<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"><html lang="zh">hello</html>	<?xml version="1.0" encoding="UTF-8"?><html lang="zh-Hant">HELLO</html>
+html	<?xml version="1.0" encoding="utf-8"?><!DOCTYPE html><!-- c --><html lang="zh"><p>hello</p></html><!-- after -->	<?xml version="1.0" encoding="UTF-8"?><html lang="zh-Hant"><p>HELLO</p></html>
+html	<?xml version="1.0" standalone="no"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html lang="zh">hello</html>	<?xml version="1.0" encoding="UTF-8"?><html lang="zh-Hant">HELLO</html>
+html	﻿<p lang="zh">hello</p>	<?xml version="1.0" encoding="UTF-8"?><p lang="zh-Hant">HELLO</p>
+html	  <p lang="zh">hello</p>	<?xml version="1.0" encoding="UTF-8"?><p lang="zh-Hant">HELLO</p>
+html	<html xmlns="http://www.w3.org/1999/xhtml" lang="zh"><p>hello</p></html>	<?xml version="1.0" encoding="UTF-8"?><html xmlns="http://www.w3.org/1999/xhtml" lang="zh-Hant"><p>HELLO</p></html>
+html	<x:html xmlns:x="urn:x" lang="zh"><x:script>hello</x:script><x:img alt="hello"/>hello</x:html>	<?xml version="1.0" encoding="UTF-8"?><x:html xmlns:x="urn:x" lang="zh-Hant"><x:script>hello</x:script><x:img alt="HELLO" />HELLO</x:html>
+html	<p lang="zh"><br/><span></span></p>	<?xml version="1.0" encoding="UTF-8"?><p lang="zh-Hant"><br /><span /></p>
+html	<p z="1" lang="zh" a="2" m="3">hello</p>	<?xml version="1.0" encoding="UTF-8"?><p z="1" lang="zh-Hant" a="2" m="3">HELLO</p>
+html-error	hello
+html-error	<a/>b
+html-error	<p><br></p>
+html-error	<p lang="zh" lang="zh">hello</p>
+html-error	﻿﻿<p/>
+html-error	<p>a&nbsp;b</p>
+html-error	<p title="a&nbsp;b">hello</p>
+html-error	<!DOCTYPE html SYSTEM "about:legacy-compat"><p>a&nbsp;b</p>
+html-error	<!DOCTYPE html SYSTEM "about:legacy-compat"><p title="a&nbsp;b">hello</p>
+html-error	<!DOCTYPE p [<!ENTITY e "&e;">]><p>&e;</p>
+html-error	 <?xml version="1.0"?><p/>
+html-error	<?xml version="1.0"
+html-error	<?xml bad?><p/>
+html-error	<?xml version="1.0" standalone="maybe"?><p/>
+html-error	<?xml version="1.0" standalone="no" standalone="no"?><p/>
+html-error	<?xml version="1.0" standalone="no" encoding="UTF-8"?><p/>
+html-error	<?xml version="2.0"?><p/>
+html-error	<?xml version="1.0" encoding="?><!--"?><!DOCTYPE p [<!ENTITY a "x"><!ENTITY e "&a;">]><p>&e;</p>

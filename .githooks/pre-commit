@@ -1,0 +1,11 @@
+#!/bin/sh
+# 本機 pre-commit hook（啟用方式見 DEVELOPMENT.md 的「本機與 CI 驗證分工」）。
+# 只放快檢查，編譯與測試交給 CI。
+set -e
+echo "[pre-commit] git diff --check (staged)"
+git diff --cached --check
+# 旁邊有 opencc-rust 時才檢查；單獨 clone 自動略過
+if [ -d ../opencc-rust ]; then
+  echo "[pre-commit] sync_from_rust.py --check"
+  python3 tools/sync_from_rust.py --check
+fi

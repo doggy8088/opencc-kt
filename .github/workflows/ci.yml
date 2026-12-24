@@ -1,0 +1,154 @@
+name: ci
+
+# 每次 push 與 pull request 都執行 ./gradlew build。
+# push 到 main 時，gradle.properties 的版本還沒有 v<版本> tag，就把套件發布到 gh-pages 分支的 maven/，
+# 再建立 tag 與 GitHub Release。第一次發布時要由擁有者啟用 GitHub Pages，見 DEVELOPMENT.md 的「第一次發布」。
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Build and test
+        # build.gradle.kts 把編譯器警告視為錯誤，任何 warning 都讓 CI 紅燈
+        run: ./gradlew build
+
+      - name: Test the sync tool
+        run: python3 -m unittest discover -s tools
+
+  release:
+    needs: test
+    if: github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # 推送 gh-pages、建立 tag 與 GitHub Release
+      pages: write # 要求 GitHub Pages 建置
+    concurrency:
+      group: release
+      cancel-in-progress: false
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Read version
+        id: version
+        run: |
+          version=$(sed -n 's/^version=//p' gradle.properties)
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::gradle.properties 的 version「$version」不是 Major.Minor.Patch 格式"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then
+            echo "v$version 已經發布過，略過"
+            echo "release=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "偵測到新版本 v$version"
+            echo "release=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Java
+        if: steps.version.outputs.release == 'true'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Publish to the Maven repository on gh-pages
+        if: steps.version.outputs.release == 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          pages="$RUNNER_TEMP/gh-pages"
+          if git rev-parse -q --verify refs/remotes/origin/gh-pages >/dev/null; then
+            git worktree add "$pages" gh-pages
+          else
+            git worktree add --orphan -b gh-pages "$pages"
+            # 檔案原樣提供，不經過 Jekyll
+            touch "$pages/.nojekyll"
+          fi
+          # 已經發布的版本不能更換內容。前一次執行在推送之後才失敗時，也會走到這裡
+          if [[ -e "$pages/maven/io/github/doggy8088/opencc-kt/$VERSION" ]]; then
+            echo "maven/ 已經有 $VERSION，不覆寫"
+            exit 0
+          fi
+          # 資料夾裡原有的 maven-metadata.xml 會加上新版本，不會只剩最新的一版
+          ./gradlew publish -PmavenRepoDir="$pages/maven"
+          cd "$pages"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --all
+          # 下一個步驟由 Source-Commit 得知套件是哪個 commit 建置的
+          git commit -m "chore(release): 發布 opencc-kt $VERSION" -m "Source-Commit: $GITHUB_SHA"
+          git push origin gh-pages
+
+      # Release 內容列出上一個 tag 之後的 commit（commit 訊息是 zh-tw）
+      - name: Create tag and GitHub Release
+        if: steps.version.outputs.release == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          # 前一次執行可能發布後就中斷，之後又有新的 commit。tag 要指向建置套件的 commit，不是目前的
+          commit=$(git log -1 --format='%(trailers:key=Source-Commit,valueonly)' gh-pages -- "maven/io/github/doggy8088/opencc-kt/$VERSION")
+          if [[ -z "$commit" ]]; then
+            echo "::error::gh-pages 上發布 $VERSION 的 commit 沒有 Source-Commit"
+            exit 1
+          fi
+          prev=$(git describe --tags --abbrev=0 --match 'v*' "$commit" 2>/dev/null || true)
+          {
+            echo "## 變更"
+            echo
+            git log --no-merges --format='- %s (%h)' "${prev:+$prev..}$commit"
+            printf '\n## 安裝\n\n'
+            # README 的第一個 Kotlin 片段就是安裝方式，版號由 ReadmeTest 檢查。
+            # 反引號是 Markdown code fence，不是指令替換
+            # shellcheck disable=SC2016
+            sed -n '/^```kotlin$/,/^```$/{p;/^```$/q;}' README.md
+            if [[ -n "$prev" ]]; then
+              printf '\n**Full Changelog**: https://github.com/%s/compare/%s...v%s\n' "$GITHUB_REPOSITORY" "$prev" "$VERSION"
+            fi
+          } > notes.md
+          # $commit 的 workflow 檔案與預設分支不同時，GitHub 不允許 GITHUB_TOKEN 建立指向它的 tag
+          if ! gh release create "v$VERSION" --target "$commit" --title "v$VERSION" --notes-file notes.md; then
+            echo "::error::無法建立 v$VERSION。如果 $commit 之後改過 .github/workflows/，見 DEVELOPMENT.md 的「發布」"
+            exit 1
+          fi
+
+      # 沒有新版本時也檢查。啟用 Pages 之後重新執行 job，才看得出是否已經修好
+      - name: Check that the published POM is reachable
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          pom="https://doggy8088.github.io/opencc-kt/maven/io/github/doggy8088/opencc-kt/$VERSION/opencc-kt-$VERSION.pom"
+          # 站台設定自訂網域後，這個網址會變成 301。加上 --location 才會確認檔案真的存在
+          if curl --fail --location --silent --output /dev/null "$pom"; then
+            exit 0
+          fi
+          # 官方文件寫明 GITHUB_TOKEN 推送的 commit 不會觸發 Pages 建置，所以主動要求一次
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
+          # 部署最多需要 10 分鐘。CDN 會快取 404，但部署完成時會清掉，所以可以一直重試同一個網址
+          if ! curl --fail --location --silent --show-error --output /dev/null --retry 60 --retry-delay 10 --retry-all-errors "$pom"; then
+            echo "::error::無法下載 $pom。如果還沒有啟用 GitHub Pages，見 DEVELOPMENT.md 的「第一次發布」"
+            exit 1
+          fi

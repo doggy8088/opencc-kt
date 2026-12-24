@@ -1,0 +1,44 @@
+name: dict-sync
+
+# 每週確認字典、驗收語料與 parity 資料仍與 opencc-rust 的 main 一致，不一致時開 issue。
+# 修復方式：在本機執行 python3 tools/sync_from_rust.py，再跑 ./gradlew build。
+
+on:
+  schedule:
+    # 每週一 02:00 UTC（台北 10:00），比 opencc-rust 的 family-check 晚一小時
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          path: opencc-kt
+
+      - name: Clone opencc-rust (main)
+        run: git clone --depth 1 "https://github.com/${{ github.repository_owner }}/opencc-rust.git"
+
+      - name: Compare with opencc-rust
+        # 預設就比對並排的 ../opencc-rust
+        run: python3 opencc-kt/tools/sync_from_rust.py --check
+
+      - name: Open or update issue on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="與 opencc-rust 不同步"
+          existing=$(gh issue list --repo "${{ github.repository }}" --search "$title in:title" --state open --json number --jq '.[0].number // empty')
+          body="排程 dict-sync 於 ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} 失敗，run log 列出過期的檔案。請執行 \`python3 tools/sync_from_rust.py\` 更新並發布新版。"
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --repo "${{ github.repository }}" --body "$body"
+          else
+            gh issue create --repo "${{ github.repository }}" --title "$title" --body "$body"
+          fi
