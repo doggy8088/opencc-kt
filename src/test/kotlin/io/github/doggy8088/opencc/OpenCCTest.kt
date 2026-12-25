@@ -126,7 +126,7 @@ class OpenCCTest {
         "cn",
         "tw2",
         "控制台打印日志" to "輸出到 Console記錄",
-        "元数据 API" to "Metadata API",
+        "元数据 API" to "中繼資料 API",
         "类（ Class ）加载器" to "類別（ Class ）載入器",
         "（视频）" to "（影片）",
         "数据库🚀网络请求" to "資料庫🚀網路請求",
