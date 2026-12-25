@@ -9,33 +9,28 @@ import kotlin.test.assertTrue
 /** 移植自 opencc-rust 的 `tests/taiwan_quality.rs` 與 `src/lib.rs` 內的測試。 */
 class TaiwanQualityTest {
     @Test
-    fun taiwanQualityAndIdempotence() {
-        val cases = File("src/test/resources/taiwan-quality.tsv").readLines().map { it.split('\t') }
-        for (locale in listOf("tw2", "twp")) {
-            val converter = OpenCC.converter("cn", locale)
-            for ((target, input, expected) in cases) {
-                if (target != "both" && target != locale) continue
-                assertEquals(expected, converter.convert(input), "$locale: $input")
-                assertEquals(expected, converter.convert(expected), "idempotence $locale: $expected")
-                assertFalse(expected.any { it in "賬羣" }, expected)
+    fun taiwanQualityAndIdempotenceOnEveryRoute() {
+        val cases = File("src/test/resources/taiwan-quality.tsv").readLines().map { it.split('\t') }.groupBy { it[0] }
+        assertEquals(setOf("t", "tw", "hk", "tw2", "twp"), cases.keys)
+        for ((route, rows) in cases) {
+            val converter = OpenCC.converter("cn", route)
+            for ((_, input, expected) in rows) {
+                assertEquals(expected, converter.convert(input), "$route: $input")
+                assertEquals(expected, converter.convert(expected), "idempotence $route: $expected")
+                if (route == "tw2" || route == "twp") assertFalse(expected.any { it in "賬羣" }, expected)
             }
         }
     }
 
     @Test
-    fun traditionalOutputPreservesParticlesAndConvertsLexicalLiao() {
-        val converter = OpenCC.converter("cn", "tw")
-        for ((input, expected) in listOf(
-            "发明了一个" to "發明了一個",
-            "發明了一个程式语言" to "發明了一個程式語言",
-            "声明了、聲明了、说明了、證明了" to "聲明了、聲明了、說明了、證明了",
-            "誰发明了望远镜？" to "誰發明了望遠鏡？",
-            "說明了如何了解決策" to "說明了如何瞭解決策",
-            "簡單明了、清楚明了、一目了然、了望台" to "簡單明瞭、清楚明瞭、一目瞭然、瞭望臺",
+    fun otherSourcesLeaveNoSimplifiedCharacters() {
+        for ((from, to, input, expected) in listOf(
+            listOf("tw2", "t", "開發者的開發環境與競品", "開發者的開發環境與競品"),
+            listOf("tw2", "hk", "開發者的開發環境與競品", "開發者的開發環境與競品"),
+            listOf("twp", "t", "類別範本", "類模板"),
+            listOf("jp", "t", "侠と蝉、反乱を放棄、遥かな猪", "俠と蟬、叛亂を拋棄、遙かな豬"),
         )) {
-            val once = converter.convert(input)
-            assertEquals(expected, once, input)
-            assertEquals(expected, converter.convert(once), input)
+            assertEquals(expected, OpenCC.converter(from, to).convert(input), "$from→$to: $input")
         }
     }
 
