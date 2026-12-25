@@ -38,6 +38,11 @@ tasks.test {
     systemProperty("opencc.version", version)
 }
 
+tasks.withType<Jar>().configureEach {
+    // 放在專屬資料夾：Android 打包時，不同套件的同名 META-INF 檔案會衝突。
+    from("LICENSE-UNICODE.txt") { into("META-INF/opencc-kt") }
+}
+
 publishing {
     publications.create<MavenPublication>("library") {
         from(components["java"])
