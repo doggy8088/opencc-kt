@@ -41,6 +41,7 @@ tasks.test {
 tasks.withType<Jar>().configureEach {
     // 放在專屬資料夾：Android 打包時，不同套件的同名 META-INF 檔案會衝突。
     from("LICENSE-UNICODE.txt") { into("META-INF/opencc-kt") }
+    from("LICENSE-OPENCC.txt") { into("META-INF/opencc-kt") }
 }
 
 publishing {
