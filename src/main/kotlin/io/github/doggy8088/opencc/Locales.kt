@@ -33,15 +33,15 @@ public object Locales {
             DictGroup(listOf(TW_VARIANTS_REV, TW_PHRASES_CUSTOM_EXTRA_REV, TW_PHRASES_CUSTOM_REV, TW2_TAI_REV))
         /** 用詞與 [tw2] 相同，都寫「軟體、程式碼」。 */
         public val tw2g: DictGroup = tw2
-        public val twp: DictGroup = DictGroup(listOf(TW_VARIANTS_REV, TW_VARIANTS_REV_PHRASES, TW_PHRASES_REV))
+        public val twp: DictGroup = DictGroup(listOf(TW_VARIANTS_REV, TW_VARIANTS_REV_PHRASES, TW_PHRASES_REV, TAIWAN_QUALITY_TWP_REV))
         public val jp: DictGroup = DictGroup(listOf(JP_VARIANTS_REV, JP_SHINJITAI_CHARACTERS, JP_SHINJITAI_PHRASES))
     }
 
     /** 從 OpenCC 標準繁體轉成各地區。 */
     public object To {
-        public val cn: DictGroup = DictGroup(listOf(TS_CHARACTERS, TS_PHRASES))
+        public val cn: DictGroup = DictGroup(listOf(TS_CHARACTERS, TS_PHRASES, TAIWAN_QUALITY_TO_CN))
         public val hk: DictGroup = DictGroup(listOf(HK_VARIANTS))
-        public val tw: DictGroup = DictGroup(listOf(TW_VARIANTS))
+        public val tw: DictGroup = DictGroup(listOf(TW_VARIANTS, TAIWAN_QUALITY_TW))
         public val tw2: DictGroup =
             DictGroup(listOf(TW_VARIANTS, TW_PHRASES_CUSTOM_EXTRA, TW_PHRASES_CUSTOM, TW2_TAI, TAIWAN_QUALITY_TW2))
         /** 給一般文件用的 [tw2]，後面的字典蓋過前面的詞條。 */

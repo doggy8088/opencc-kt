@@ -1,6 +1,6 @@
 # opencc-kt
 
-`opencc-kt` 是 [opencc-rust](https://github.com/doggy8088/opencc-rust) 的純 Kotlin/JVM 移植，可用於 JVM 與 Android。核心行為保留原實作的內建字典、locale preset、Trie 最長匹配與多階段轉換流程。字典與文字轉換結果和 opencc-rust 0.1.21 相同，由自動測試比對。
+`opencc-kt` 是 [opencc-rust](https://github.com/doggy8088/opencc-rust) 的純 Kotlin/JVM 移植，可用於 JVM 與 Android。核心行為保留原實作的內建字典、locale preset、Trie 最長匹配與多階段轉換流程。字典與文字轉換結果和 opencc-rust 0.1.22 相同，由自動測試比對。
 
 ## 範例
 
@@ -42,7 +42,7 @@ repositories {
 }
 
 dependencies {
-    implementation("io.github.doggy8088:opencc-kt:0.1.21")
+    implementation("io.github.doggy8088:opencc-kt:0.1.22")
 }
 ```
 
@@ -69,7 +69,7 @@ fun main() {
 | --- | --- |
 | `cn` | 中國大陸簡體 |
 | `hk` | 香港繁體異體字 |
-| `tw` | 台灣繁體異體字 |
+| `tw` | 台灣繁體，採用台灣常見的寫法（污染、潮濕、發布） |
 | `tw2` | 台灣繁體常用詞，以軟體與技術文件為準 |
 | `tw2g` | 台灣繁體常用詞，給法律、醫藥、新聞等一般文件使用 |
 | `twp` | 台灣繁體含 IT、姓名與其他詞彙 |

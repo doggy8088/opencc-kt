@@ -65,7 +65,7 @@ class DictTest {
 
             val converter = openCC.getMethod("converter", String::class.java, String::class.java).invoke(null, "cn", "tw")
             assertEquals(
-                listOf("ST_CHARACTERS.txt", "ST_PHRASES.txt", "TAIWAN_QUALITY_CN.txt", "TW_VARIANTS.txt"),
+                listOf("ST_CHARACTERS.txt", "ST_PHRASES.txt", "TAIWAN_QUALITY_CN.txt", "TW_VARIANTS.txt", "TAIWAN_QUALITY_TW.txt"),
                 loader.dictionaries,
             )
             assertEquals("漢語", converter.javaClass.getMethod("convert", String::class.java).invoke(converter, "汉语"))
