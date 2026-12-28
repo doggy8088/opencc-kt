@@ -1,0 +1,102 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "io.github.doggy8088",
+    "module": "opencc-kt",
+    "version": "0.1.24",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.1.0"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "opencc-kt-0.1.24.jar",
+          "url": "opencc-kt-0.1.24.jar",
+          "size": 810184,
+          "sha512": "f9ea51b888ae6a18f43c4362fc6f5def984bea1c3c2b01b9e91e53bddfd777df67a8a98b38de5a5c2ffc3404e025a572765e232753285993ad8cd62d8ee8c23c",
+          "sha256": "0295349317193da36303ce3b97569b7f8ac15e93ea7e45446b1879adb561f533",
+          "sha1": "0893d381a47149e9f3f342937359ccbb457f6f5e",
+          "md5": "2d7cb2c54fa1b4c5f308c54b624f47fb"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "opencc-kt-0.1.24.jar",
+          "url": "opencc-kt-0.1.24.jar",
+          "size": 810184,
+          "sha512": "f9ea51b888ae6a18f43c4362fc6f5def984bea1c3c2b01b9e91e53bddfd777df67a8a98b38de5a5c2ffc3404e025a572765e232753285993ad8cd62d8ee8c23c",
+          "sha256": "0295349317193da36303ce3b97569b7f8ac15e93ea7e45446b1879adb561f533",
+          "sha1": "0893d381a47149e9f3f342937359ccbb457f6f5e",
+          "md5": "2d7cb2c54fa1b4c5f308c54b624f47fb"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "opencc-kt-0.1.24-sources.jar",
+          "url": "opencc-kt-0.1.24-sources.jar",
+          "size": 761919,
+          "sha512": "c247dc9eb6464d8af61eaeb67449c1d4a5a9c8df35411f7dd40a366603b77796d54024da569736063fea8d923b4ac7d62501477459a842e259e0c8f544b23109",
+          "sha256": "b49e0d33826d7bf6f48efb675247fdf5cf779bc290b30a92f5c2033b7c5ac2dc",
+          "sha1": "fb57b12faa65a7b683c991df01aed2a06e479d28",
+          "md5": "18456a905fdf932150d9e1ed87bcd43b"
+        }
+      ]
+    }
+  ]
+}
