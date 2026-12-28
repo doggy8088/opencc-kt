@@ -60,6 +60,7 @@ internal enum class BuiltInDict : Dict {
     ST_PHRASES,
     TAIWAN_QUALITY_CN,
     TAIWAN_QUALITY_TW2,
+    TAIWAN_QUALITY_TW2G,
     TAIWAN_QUALITY_TWP,
     TS_CHARACTERS,
     TS_PHRASES,

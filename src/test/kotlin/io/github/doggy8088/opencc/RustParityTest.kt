@@ -52,7 +52,7 @@ class RustParityTest {
         val corpus = files.map { it.readText() }.flatMap { listOf(it, it.replace(Regex("[\n\t ]"), "")) }
 
         val routes = expected.getValue("route")
-        assertEquals(49, routes.size)
+        assertEquals(64, routes.size)
         val differences = routes.parallelStream().filter { (from, to, hash) ->
             val converter = OpenCC.converter(from, to)
             val digest = MessageDigest.getInstance("SHA-256")

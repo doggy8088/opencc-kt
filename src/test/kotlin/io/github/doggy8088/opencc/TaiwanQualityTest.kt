@@ -11,13 +11,13 @@ class TaiwanQualityTest {
     @Test
     fun taiwanQualityAndIdempotenceOnEveryRoute() {
         val cases = File("src/test/resources/taiwan-quality.tsv").readLines().map { it.split('\t') }.groupBy { it[0] }
-        assertEquals(setOf("t", "tw", "hk", "tw2", "twp"), cases.keys)
+        assertEquals(setOf("t", "tw", "hk", "tw2", "twp", "tw2g"), cases.keys)
         for ((route, rows) in cases) {
             val converter = OpenCC.converter("cn", route)
             for ((_, input, expected) in rows) {
                 assertEquals(expected, converter.convert(input), "$route: $input")
                 assertEquals(expected, converter.convert(expected), "idempotence $route: $expected")
-                if (route == "tw2" || route == "twp") assertFalse(expected.any { it in "賬羣" }, expected)
+                if (route in setOf("tw2", "twp", "tw2g")) assertFalse(expected.any { it in "賬羣" }, expected)
             }
         }
     }
@@ -36,7 +36,7 @@ class TaiwanQualityTest {
 
     @Test
     fun taiwanQualityEntriesSurviveSourceConversionAndAreIdempotent() {
-        for ((locale, dict) in listOf("tw2" to BuiltInDict.TAIWAN_QUALITY_TW2, "twp" to BuiltInDict.TAIWAN_QUALITY_TWP)) {
+        for ((locale, dict) in listOf("tw2" to BuiltInDict.TAIWAN_QUALITY_TW2, "twp" to BuiltInDict.TAIWAN_QUALITY_TWP, "tw2g" to BuiltInDict.TAIWAN_QUALITY_TW2G)) {
             val converter = OpenCC.converter("cn", locale)
             dict.forEachLine { line ->
                 val (source, target) = line.split('\t')
@@ -50,7 +50,7 @@ class TaiwanQualityTest {
     @Test
     fun leAndLiaoAreStableInUpstreamPhrasesAndAfterMing() {
         fun markers(text: String) = text.filter { it in "了瞭" }
-        for (locale in listOf("tw", "tw2", "twp")) {
+        for (locale in listOf("tw", "tw2", "twp", "tw2g")) {
             val converter = OpenCC.converter("cn", locale)
             BuiltInDict.ST_PHRASES.forEachLine { line ->
                 val (source, target) = line.split(' ')
@@ -71,7 +71,7 @@ class TaiwanQualityTest {
     @Test
     fun cnSourcePatchKeepsGanForEveryTargetLocale() {
         fun gan(text: String) = text.count { it == '干' }
-        for (locale in listOf("tw", "tw2", "twp", "hk")) {
+        for (locale in listOf("tw", "tw2", "twp", "tw2g", "hk")) {
             val converter = OpenCC.converter("cn", locale)
             for (input in listOf("干擾", "干扰", "政府干預", "政府干预", "被干擾", "輪流干擾")) {
                 val output = converter.convert(input)
@@ -81,8 +81,8 @@ class TaiwanQualityTest {
                 val (source, target) = line.split('\t')
                 val converted = converter.convert(source)
                 assertEquals(converted, converter.convert(converted), "idempotence $locale: $source")
-                // tw2 與 twp 之後可能再套用地區用詞，但「干」的判斷必須保留。
-                if (locale == "tw2" || locale == "twp") {
+                // tw2、twp、tw2g 之後可能再套用地區用詞，但「干」的判斷必須保留。
+                if (locale in setOf("tw2", "twp", "tw2g")) {
                     assertEquals(gan(target), gan(converted), "$locale: $source -> $converted")
                 }
             }

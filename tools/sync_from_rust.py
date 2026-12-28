@@ -23,7 +23,7 @@ PARITY_TSV = Path("src/test/resources/rust-parity.tsv")
 PARITY_TOOL = Path("tools/rust-parity")
 PARITY_LOCK = PARITY_TOOL / "Cargo.lock"
 
-# 這個檔案的常數只叫 CN、TW2、TWP，資源檔名要加上前綴。其他檔案直接用常數名稱。
+# 這個檔案的常數只叫 CN、TW2、TW2G、TWP，資源檔名要加上前綴。其他檔案直接用常數名稱。
 PREFIXES = {"taiwan_quality.rs": "TAIWAN_QUALITY_"}
 
 # 任何常數宣告，用來找出 CONSTANT 看不懂的寫法。

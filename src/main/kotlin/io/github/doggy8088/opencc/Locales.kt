@@ -17,6 +17,7 @@ public data class LocalePreset(
  * | `hk` | 香港繁體異體字 |
  * | `tw` | 台灣繁體異體字 |
  * | `tw2` | 台灣繁體常用詞 |
+ * | `tw2g` | 台灣繁體，一般文件用（法律、醫藥、新聞） |
  * | `twp` | 台灣繁體含 IT、姓名與其他詞彙 |
  * | `jp` | 日本新字體／異體字 |
  *
@@ -30,6 +31,8 @@ public object Locales {
         public val tw: DictGroup = DictGroup(listOf(TW_VARIANTS_REV, TW_VARIANTS_REV_PHRASES))
         public val tw2: DictGroup =
             DictGroup(listOf(TW_VARIANTS_REV, TW_PHRASES_CUSTOM_EXTRA_REV, TW_PHRASES_CUSTOM_REV, TW2_TAI_REV))
+        /** 用詞與 [tw2] 相同，都寫「軟體、程式碼」。 */
+        public val tw2g: DictGroup = tw2
         public val twp: DictGroup = DictGroup(listOf(TW_VARIANTS_REV, TW_VARIANTS_REV_PHRASES, TW_PHRASES_REV))
         public val jp: DictGroup = DictGroup(listOf(JP_VARIANTS_REV, JP_SHINJITAI_CHARACTERS, JP_SHINJITAI_PHRASES))
     }
@@ -41,6 +44,8 @@ public object Locales {
         public val tw: DictGroup = DictGroup(listOf(TW_VARIANTS))
         public val tw2: DictGroup =
             DictGroup(listOf(TW_VARIANTS, TW_PHRASES_CUSTOM_EXTRA, TW_PHRASES_CUSTOM, TW2_TAI, TAIWAN_QUALITY_TW2))
+        /** 給一般文件用的 [tw2]，後面的字典蓋過前面的詞條。 */
+        public val tw2g: DictGroup = tw2.concat(TAIWAN_QUALITY_TW2G)
         public val twp: DictGroup =
             DictGroup(listOf(TW_VARIANTS, TW_PHRASES_IT, TW_PHRASES_NAME, TW_PHRASES_OTHER, TAIWAN_QUALITY_TWP))
         public val jp: DictGroup = DictGroup(listOf(JP_VARIANTS))
@@ -52,6 +57,7 @@ public object Locales {
         "hk" to From.hk,
         "tw" to From.tw,
         "tw2" to From.tw2,
+        "tw2g" to From.tw2g,
         "twp" to From.twp,
         "jp" to From.jp,
     )
@@ -62,6 +68,7 @@ public object Locales {
         "hk" to To.hk,
         "tw" to To.tw,
         "tw2" to To.tw2,
+        "tw2g" to To.tw2g,
         "twp" to To.twp,
         "jp" to To.jp,
     )
