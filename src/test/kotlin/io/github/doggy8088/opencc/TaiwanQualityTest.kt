@@ -34,6 +34,8 @@ class TaiwanQualityTest {
             listOf("tw", "cn", "螢光筆與螢幕，空氣污染，發布", "荧光笔与荧幕，空气污染，发布"),
             listOf("twp", "cn", "宣布林口區動工，螢光筆", "宣布林口区动工，荧光笔"),
             listOf("tw2", "cn", "雇主與濕氣，攀岩，虱目魚", "雇主与湿气，攀岩，虱目鱼"),
+            listOf("tw", "cn", "點擊按鈕扣款，旋鈕扣緊，衣服鈕扣掉了", "点击按钮扣款，旋钮扣紧，衣服纽扣掉了"),
+            listOf("twp", "cn", "人才回流，匯集，橋梁，拐杖，念書，合家", "人才回流，汇集，桥梁，拐杖，念书，合家"),
             listOf("jp", "t", "侠と蝉、反乱を放棄、遥かな猪", "俠と蟬、叛亂を拋棄、遙かな豬"),
         )) {
             assertEquals(expected, OpenCC.converter(from, to).convert(input), "$from→$to: $input")
